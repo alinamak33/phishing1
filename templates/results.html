@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Simulation Results</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:20px; background:#f6f8fa; }
+    .box { background:white; padding:16px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th, td { padding:8px; text-align:left; border-bottom:1px solid #eee; font-size:13px; }
+    th { background:#fafafa; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Simulation Results</h2>
+    <p>Total submissions: <strong>{{ total }}</strong><br/>
+       Unique username hashes: <strong>{{ unique }}</strong></p>
+
+    <p style="color:#555; font-size:13px;">Note: displayed hashes are non-reversible; no plaintext credentials are stored.</p>
+
+    {% if rows %}
+      <table>
+        <thead><tr><th>timestamp (UTC)</th><th>ip</th><th>page</th><th>username_hash</th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ r['timestamp_utc'] }}</td>
+            <td>{{ r['ip'] }}</td>
+            <td>{{ r['page'] }}</td>
+            <td style="font-family:monospace; font-size:12px;">{{ r['username_hash'][:12] }}…</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No submissions yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
